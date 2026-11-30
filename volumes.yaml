@@ -1,4 +1,9 @@
 services:
+  pi:
+    volumes:
+    - ./AGENTS.md:/home/agent/.pi/agent/AGENTS.md
+    - ./skills:/home/agent/.pi/agent/skills
+    - ./models.json:/home/agent/.pi/agent/models.json
   opencode:
     volumes:
     - ./AGENTS.md:/home/agent/.config/opencode/AGENTS.md
