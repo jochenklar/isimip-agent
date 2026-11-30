@@ -1,17 +1,15 @@
 {
   "providers": {
-    "ollama": {
-      "baseUrl": "http://host.docker.internal:11435/v1",
+    "vllm": {
+      "baseUrl": "http://host.docker.internal:8004/v1",
       "api": "openai-completions",
-      "apiKey": "ollama",
+      "apiKey": "vllm",
       "compat": {
         "supportsDeveloperRole": false,
         "supportsReasoningEffort": false
       },
       "models": [
-        {
-          "id": "qwen3.8:latest"
-        }
+        { "id": "qwen3.8-flash-next-nvfp4" }
       ]
     }
   }
