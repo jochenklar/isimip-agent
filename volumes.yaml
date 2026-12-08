@@ -4,8 +4,52 @@ services:
     - ./AGENTS.md:/home/agent/.pi/agent/AGENTS.md
     - ./skills:/home/agent/.pi/agent/skills
     - ./models.json:/home/agent/.pi/agent/models.json
+    - ../isimip-data:/work/isimip-data
+    - ../isimip-publisher:/work/isimip-publisher
+    - ../isimip-utils:/work/isimip-utils
+    - ../isimip-protocol-3:/work/isimip-protocol-3
+    - ../isimip-protocol-4:/work/isimip-protocol-4
   opencode:
     volumes:
     - ./AGENTS.md:/home/agent/.config/opencode/AGENTS.md
-    - ./skills:/home/agent/.config/opencode/skills
+    - ./skills:/home/agent/.config/opencode/agent/skills
     - ./opencode.json:/home/agent/.config/opencode/opencode.json
+    - ../isimip-data:/work/isimip-data
+    - ../isimip-publisher:/work/isimip-publisher
+    - ../isimip-utils:/work/isimip-utils
+    - ../isimip-protocol-3:/work/isimip-protocol-3
+    - ../isimip-protocol-4:/work/isimip-protocol-4
+  codewhale:
+    volumes:
+    - ./AGENTS.md:/home/agent/.codewhale/AGENTS.md
+    - ./config.toml:/home/agent/.codewhale/config.toml
+    - ../isimip-data:/work/isimip-data
+    - ../isimip-publisher:/work/isimip-publisher
+    - ../isimip-utils:/work/isimip-utils
+    - ../isimip-protocol-3:/work/isimip-protocol-3
+    - ../isimip-protocol-4:/work/isimip-protocol-4
+  claude:
+    volumes:
+    - ./AGENTS.md:/home/agent/.claude/CLAUDE.md
+    - ../isimip-data:/work/isimip-data
+    - ../isimip-publisher:/work/isimip-publisher
+    - ../isimip-utils:/work/isimip-utils
+    - ../isimip-protocol-3:/work/isimip-protocol-3
+    - ../isimip-protocol-4:/work/isimip-protocol-4
+  codex:
+    volumes:
+    - ./AGENTS.md:/home/agent/.codex/AGENTS.md
+    - ../isimip-data:/work/isimip-data
+    - ../isimip-publisher:/work/isimip-publisher
+    - ../isimip-utils:/work/isimip-utils
+    - ../isimip-protocol-3:/work/isimip-protocol-3
+    - ../isimip-protocol-4:/work/isimip-protocol-4
+  tau:
+    volumes:
+    - ./AGENTS.md:/home/agent/.tau/AGENTS.md
+    - ./catalog.toml:/home/agent/.tau/catalog.toml
+    - ../isimip-data:/work/isimip-data
+    - ../isimip-publisher:/work/isimip-publisher
+    - ../isimip-utils:/work/isimip-utils
+    - ../isimip-protocol-3:/work/isimip-protocol-3
+    - ../isimip-protocol-4:/work/isimip-protocol-4

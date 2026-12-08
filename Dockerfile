@@ -1,6 +1,6 @@
 ## base
 
-FROM alpine:latest AS agent
+FROM alpine:3.25 AS agent
 
 ARG UID=1000
 ARG GID=1000
@@ -27,6 +27,8 @@ RUN apk add --no-cache --update \
     gzip \
     jq \
     less \
+    libgcc \
+    libstdc++ \
     make \
     nodejs \
     npm \
@@ -46,11 +48,11 @@ RUN apk add --no-cache --update \
 RUN addgroup -g "${GID}" -S "${GROUP}"
 RUN adduser -S "${USER}" -u "${UID}" -G "${GROUP}" -h "${HOME}" -s "/bin/sh"
 
-RUN mkdir -p /home/agent/workspace /opt/env /opt/npm /opt/python
-RUN chown -R "${UID}:${GID}" "${HOME}" /home/agent/workspace /opt/env /opt/npm /opt/python
+RUN mkdir -p /work /opt/env /opt/npm /opt/python
+RUN chown -R "${UID}:${GID}" "${HOME}" /work /opt/env /opt/npm /opt/python
 
 USER "${USER}"
-WORKDIR /home/agent/workspace
+WORKDIR /work
 
 ENV VIRTUAL_ENV="/opt/env" \
     UV_PROJECT_ENVIRONMENT="/opt/env" \
@@ -66,7 +68,8 @@ RUN uv venv --seed --python 3.14 "$VIRTUAL_ENV"
 
 FROM agent AS pi
 
-RUN npm install -g @earendil-works/pi-coding-agent
+RUN npm install -g @earendil-works/pi-coding-agent \
+ && pi --version
 RUN mkdir -p /home/agent/.pi/agent
 
 CMD ["pi"]
@@ -75,16 +78,28 @@ CMD ["pi"]
 
 FROM agent AS opencode
 
-RUN npm install -g opencode-ai@latest
+RUN npm install -g --allow-scripts=opencode-ai opencode-ai@latest \
+ && opencode --version
 RUN mkdir -p /home/agent/.config/opencode
 
 CMD ["opencode", "--auto"]
+
+## codewhale
+
+FROM agent AS codewhale
+
+RUN npm install -g codewhale \
+ && codewhale --version
+RUN mkdir -p /home/agent/.codewhale /home/agent/.codewhale/skills
+
+CMD ["codewhale", "--yolo"]
 
 ## claude
 
 FROM agent AS claude
 
-RUN npm install -g @anthropic-ai/claude-code
+RUN npm install -g --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code \
+ && claude --version
 RUN mkdir -p /home/agent/.claude/skills
 
 CMD ["claude", "--dangerously-skip-permissions"]
@@ -93,7 +108,8 @@ CMD ["claude", "--dangerously-skip-permissions"]
 
 FROM agent AS codex
 
-RUN npm install -g @openai/codex
+RUN npm install -g @openai/codex \
+ && codex --version
 RUN mkdir -p /home/agent/.codex /home/agent/.codex/skills/
 
 CMD ["codex", "--yolo"]
@@ -102,7 +118,8 @@ CMD ["codex", "--yolo"]
 
 FROM agent AS tau
 
-RUN uv pip install --no-cache tau-ai
+RUN uv pip install --no-cache tau-ai \
+ && tau --version
 RUN mkdir -p /home/agent/.tau
 
 CMD ["tau"]

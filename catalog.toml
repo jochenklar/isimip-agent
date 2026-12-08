@@ -1,0 +1,19 @@
+schema_version = 1
+
+[[providers]]
+name = "vllm"
+display_name = "vLLM"
+kind = "openai-compatible"
+base_url = "http://host.docker.internal:8004/v1"
+api_key_env = "VLLM_API_KEY"
+credential_name = "vllm"
+models = [
+    "qwen3.8-flash-next-nvfp4",
+]
+default_model = "qwen3.8-flash-next-nvfp4"
+docs_url = "https://vllm.ai/"
+thinking_levels = [
+    "low",
+    "medium",
+    "high",
+]

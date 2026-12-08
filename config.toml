@@ -1,0 +1,6 @@
+provider = "vllm"
+
+[providers.vllm]
+base_url = "http://host.docker.internal:8004/v1"
+api_key = "vllm"
+model = "qwen3.8-flash-next-nvfp4"

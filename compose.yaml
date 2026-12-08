@@ -23,7 +23,7 @@ services:
         GID: ${AGENT_GID:-1000}
     volumes:
       - pi:/home/agent
-      - ${WORKSPACE_PATH:-./workspace}:/home/agent/workspace
+      - ${WORKSPACE_PATH:-./work}:/work
     profiles: [pi]
 
   opencode:
@@ -36,8 +36,21 @@ services:
         GID: ${AGENT_GID:-1000}
     volumes:
       - opencode:/home/agent
-      - ${WORKSPACE_PATH:-./workspace}:/home/agent/workspace
+      - ${WORKSPACE_PATH:-./work}:/work
     profiles: [opencode]
+
+  codewhale:
+    <<: *common
+    build:
+      context: .
+      target: codewhale
+      args:
+        UID: ${AGENT_UID:-1000}
+        GID: ${AGENT_GID:-1000}
+    volumes:
+      - codewhale:/home/agent
+      - ${WORKSPACE_PATH:-./work}:/work
+    profiles: [codewhale]
 
   claude:
     <<: *common
@@ -49,7 +62,7 @@ services:
         GID: ${AGENT_GID:-1000}
     volumes:
       - claude:/home/agent
-      - ${WORKSPACE_PATH:-./workspace}:/home/agent/workspace
+      - ${WORKSPACE_PATH:-./work}:/work
     profiles: [claude]
 
   codex:
@@ -62,7 +75,7 @@ services:
         GID: ${AGENT_GID:-1000}
     volumes:
       - codex:/home/agent
-      - ${WORKSPACE_PATH:-./workspace}:/home/agent/workspace
+      - ${WORKSPACE_PATH:-./work}:/work
     profiles: [codex]
 
   tau:
@@ -75,12 +88,13 @@ services:
         GID: ${AGENT_GID:-1000}
     volumes:
       - tau:/home/agent
-      - ${WORKSPACE_PATH:-./workspace}:/home/agent/workspace
+      - ${WORKSPACE_PATH:-./work}:/work
     profiles: [tau]
 
 volumes:
   pi:
   opencode:
+  codewhale:
   claude:
   codex:
   tau:

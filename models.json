@@ -9,7 +9,7 @@
         "supportsReasoningEffort": false
       },
       "models": [
-        { "id": "qwen3.8-flash-next-nvfp4" }
+          { "id": "qwen3.8-flash-next-nvfp4", "input": ["text", "image"] }
       ]
     }
   }
